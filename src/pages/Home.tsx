@@ -10,10 +10,10 @@ import baitVoid from '@assets/generated_images/sw-bait-void-vibbles.png';
 import { SPECIMEN_SHAPES, SPECIMEN_VIEWS, specimenPhotos, type SpecimenShape } from '@/lib/specimens';
 
 import eyeMacro from '@/assets/eye-macro.webp';
-import nebulaCharacter from '@/assets/characters/nebula.webp';
-import eclipseCharacter from '@/assets/characters/eclipse.webp';
-import terraCharacter from '@/assets/characters/terra.webp';
-import voidCharacter from '@/assets/characters/void.webp';
+import nebulaCharacter from '@/assets/characters/round/nebula.webp';
+import eclipseCharacter from '@/assets/characters/round/eclipse.webp';
+import terraCharacter from '@/assets/characters/round/terra.webp';
+import voidCharacter from '@/assets/characters/round/void.webp';
 import deepcastDemo1 from '@/assets/deepcast-demo/deepcast-1.jpg';
 import deepcastDemo2 from '@/assets/deepcast-demo/feature-bite-score.jpg';
 import deepcastDemo3 from '@/assets/deepcast-demo/feature-forecast.jpg';
@@ -510,7 +510,6 @@ export default function Home() {
 
   // One shared timer so all four bait photo carousels advance in sync.
   const [baitPhotoIndex, setBaitPhotoIndex] = useState(0);
-  const [specimenShape, setSpecimenShape] = useState<SpecimenShape>('standard');
   useEffect(() => {
     const timer = setInterval(() => setBaitPhotoIndex((i) => i + 1), 5000);
     return () => clearInterval(timer);
@@ -584,23 +583,7 @@ export default function Home() {
           {/* Grid of Baits */}
           <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-6 fade-up" style={{ animationDelay: '0.2s' }}>
             {BAITS.map((bait) => (
-              <BaitCard key={bait.id} bait={bait} shape={specimenShape} sharedIndex={baitPhotoIndex} />
-            ))}
-          </div>
-
-          <p className="text-center font-mono uppercase tracking-[0.25em] text-blue-200 text-xs mt-8 md:mt-12 mb-3">Choose your shape</p>
-          <div id="specimen-shapes" role="group" aria-label="Specimen head shape" className="grid grid-cols-3 mx-auto max-w-2xl border border-blue-300/60 bg-[#0b2045]/90 shadow-[0_0_30px_rgba(70,140,255,0.3)]">
-            {SPECIMEN_SHAPES.map((shape) => (
-              <button
-                key={shape.id}
-                type="button"
-                aria-pressed={specimenShape === shape.id}
-                onClick={() => { setSpecimenShape(shape.id); setBaitPhotoIndex(0); }}
-                className={`relative min-h-16 px-2 sm:px-6 py-4 font-mono text-[11px] sm:text-sm font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 ${specimenShape === shape.id ? 'bg-blue-300 text-blue-950 shadow-[0_0_24px_rgba(110,180,255,0.55)]' : 'text-blue-100 hover:text-white hover:bg-blue-400/20'}`}
-              >
-                {shape.name}
-                <span aria-hidden="true" className={`absolute bottom-0 left-4 right-4 h-px transition-opacity ${specimenShape === shape.id ? 'bg-blue-300 opacity-100 shadow-[0_0_8px_rgba(147,197,253,0.6)]' : 'opacity-0'}`} />
-              </button>
+              <BaitCard key={bait.id} bait={bait} shape="standard" sharedIndex={baitPhotoIndex} />
             ))}
           </div>
 
