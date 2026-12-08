@@ -24,7 +24,7 @@ import novaNoodleTransparent from '@/assets/science/nova-noodle-transparent.png'
 import bassScanning from '@/assets/science/bass-plain-right-cut.png';
 import straightTailBait from '@/assets/science/straight-tail-bait.png';
 import CharacterCatchGame from '@/components/CharacterCatchGame';
-import HeroVideo from '@/components/HeroVideo';
+import HeroWorms from '@/components/HeroWorms';
 import UniverseSection from '@/components/UniverseSection';
 import SectionNav from '@/components/SectionNav';
 
@@ -552,7 +552,7 @@ export default function Home() {
   return (
     <div className="w-full flex flex-col overflow-x-hidden">
       {/* TRAILER SECTION — first thing the viewer sees */}
-      <HeroVideo />
+      <HeroWorms />
 
       {/* ARSENAL SECTION */}
       <section 
