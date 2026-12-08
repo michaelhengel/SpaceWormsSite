@@ -7,7 +7,10 @@ import baitNova from '@assets/generated_images/sw-bait-nova-noodle.png';
 import baitNebula from '@assets/generated_images/sw-bait-nebula-niblet.png';
 import baitVoid from '@assets/generated_images/sw-bait-void-vibbles.png';
 
-import { SPECIMEN_SHAPES, SPECIMEN_VIEWS, specimenPhotos, type SpecimenShape } from '@/lib/specimens';
+import nebulaFront from '@/assets/specimens/front/nebula.webp';
+import eclipseFront from '@/assets/specimens/front/eclipse.webp';
+import terraFront from '@/assets/specimens/front/terra.webp';
+import voidFront from '@/assets/specimens/front/void.webp';
 
 import eyeMacro from '@/assets/eye-macro.webp';
 import nebulaCharacter from '@/assets/characters/round/nebula.webp';
@@ -34,6 +37,7 @@ const BAITS = [
   {
     id: 'nebula-niblet',
     name: 'Nebula',
+    front: nebulaFront,
     colorway: 'Purple',
     code: 'NB-7X19',
     condition: 'Stained water · Low light',
@@ -45,6 +49,7 @@ const BAITS = [
   {
     id: 'nova-noodle',
     name: 'Eclipse',
+    front: eclipseFront,
     colorway: 'Light Green',
     code: 'NV-0091',
     condition: 'Clear water · High sun',
@@ -56,6 +61,7 @@ const BAITS = [
   {
     id: 'terra-toodle',
     name: 'Terra',
+    front: terraFront,
     colorway: 'Swamp Camo',
     code: 'TT-4402',
     condition: 'Pressured lakes · Natural look',
@@ -67,6 +73,7 @@ const BAITS = [
   {
     id: 'void-vibbles',
     name: 'Void',
+    front: voidFront,
     colorway: 'Black & Blue',
     code: 'VV-0000',
     condition: 'Night · Deep · Muddy water',
@@ -77,12 +84,10 @@ const BAITS = [
   },
 ];
 
-function BaitCard({ bait: details, sharedIndex, shape }: { bait: typeof BAITS[0]; sharedIndex: number; shape: SpecimenShape }) {
+function BaitCard({ bait: details, sharedIndex }: { bait: typeof BAITS[0]; sharedIndex: number }) {
   const [flipped, setFlipped] = useState(false);
-  useEffect(() => setFlipped(false), [shape]);
   const characters: Record<string, string> = { Nebula: nebulaCharacter, Eclipse: eclipseCharacter, Terra: terraCharacter, Void: voidCharacter };
-  const bait = { ...details, photos: specimenPhotos(shape, details.name) };
-  const shapeName = SPECIMEN_SHAPES.find((option) => option.id === shape)!.name;
+  const bait = { ...details, photos: [details.front] };
   const activePhotoIndex = sharedIndex % bait.photos.length;
 
   return (
@@ -102,7 +107,7 @@ function BaitCard({ bait: details, sharedIndex, shape }: { bait: typeof BAITS[0]
         onClick={() => setFlipped((value) => !value)}
         onBlur={() => setFlipped(false)}
         onKeyDown={(e) => { if (e.key === 'Escape') setFlipped(false); }}
-        className="sw-flip block w-full shrink-0 aspect-[4/3] md:aspect-[765/1024] bg-[#07152c] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-blue-200"
+        className="sw-flip block w-full shrink-0 aspect-[3/4] bg-[#07152c] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-blue-200"
       >
         <span className="sw-flip-inner">
         <span className="sw-face" aria-hidden={flipped}>
@@ -111,7 +116,7 @@ function BaitCard({ bait: details, sharedIndex, shape }: { bait: typeof BAITS[0]
           <img
             key={i}
             src={photo}
-            alt={`${bait.name} — ${shapeName} — ${SPECIMEN_VIEWS[i]} view`}
+            alt={`${bait.name} bait — ${bait.colorway}`}
             loading="lazy"
             decoding="async"
             aria-hidden={i !== activePhotoIndex}
@@ -583,7 +588,7 @@ export default function Home() {
           {/* Grid of Baits */}
           <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-6 fade-up" style={{ animationDelay: '0.2s' }}>
             {BAITS.map((bait) => (
-              <BaitCard key={bait.id} bait={bait} shape="standard" sharedIndex={baitPhotoIndex} />
+              <BaitCard key={bait.id} bait={bait} sharedIndex={baitPhotoIndex} />
             ))}
           </div>
 
