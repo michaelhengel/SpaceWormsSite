@@ -336,6 +336,20 @@ html[data-ambient-hidden] *::after {
   .sw-logo-glow, .sw-twinkle, .sw-eye-drift { animation: none; }
 }
 
+/* Hero worms + drifting bass silhouettes */
+@keyframes swWormBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5%); } }
+.sw-worm-bob { animation: swWormBob 2.42s ease-in-out infinite; }
+@keyframes swBassRight { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+@keyframes swBassLeft { from { transform: translateX(130vw); } to { transform: translateX(-30vw); } }
+.sw-bass-right, .sw-bass-left { position: absolute; left: 0; opacity: 0.55; animation-timing-function: linear; animation-iteration-count: infinite; }
+.sw-bass-right { animation-name: swBassRight; }
+.sw-bass-left { animation-name: swBassLeft; }
+@keyframes swHeroDrift { 0%, 100% { transform: scale(1.06) translate3d(0, 0, 0); } 50% { transform: scale(1.12) translate3d(-1.5%, 1%, 0); } }
+.sw-hero-drift { animation: swHeroDrift 40s ease-in-out infinite; transform-origin: 60% 40%; }
+@media (prefers-reduced-motion: reduce) {
+  .sw-worm-bob, .sw-bass-right, .sw-bass-left, .sw-hero-drift { animation: none; }
+}
+
 /* Universe + depth motion */
 @keyframes swNebulaDrift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(3%,-2%,0) scale(1.06); } }
 .sw-nebula-drift { animation: swNebulaDrift 28s ease-in-out infinite; }
