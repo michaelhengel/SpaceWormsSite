@@ -28,7 +28,7 @@ import bassScanning from '@/assets/science/bass-plain-right-cut.png';
 import straightTailBait from '@/assets/science/straight-tail-bait.png';
 import CharacterCatchGame from '@/components/CharacterCatchGame';
 import HeroVideo from '@/components/HeroVideo';
-import UniverseSection from '@/components/UniverseSection';
+import UniverseSection, { JigwormTankSection } from '@/components/UniverseSection';
 import SectionNav from '@/components/SectionNav';
 
 const BASE_URL = import.meta.env.BASE_URL;
@@ -595,7 +595,7 @@ export default function Home() {
         </div>
       </section>
 
-      <UniverseSection />
+      <JigwormTankSection />
 
       {/* EYE-UP DESIGN SECTION */}
       <section id="eye-up" className="sw-section-glow relative py-32 overflow-hidden">
@@ -933,6 +933,7 @@ export default function Home() {
         </div>
       </section>
       <CharacterCatchGame />
+      <UniverseSection />
       <SectionNav />
     </div>
   );

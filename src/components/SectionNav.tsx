@@ -4,13 +4,14 @@ import { ChevronUp, ChevronDown } from 'lucide-react';
 const SECTIONS = [
   { id: 'trailer', label: 'Trailer' },
   { id: 'arsenal', label: 'Specimens' },
-  { id: 'universe', label: 'Universe' },
+  { id: 'jigworm-tank', label: 'Tank Test' },
   { id: 'eye-up', label: 'Eye-Up Design' },
   { id: 'jigworm-comparison', label: 'Comparison' },
   { id: 'deepcast', label: 'Deepcast' },
   { id: 'transmissions', label: 'Transmissions' },
   { id: 'comms', label: 'Join the Signal' },
   { id: 'daily-catch', label: 'Catch Game' },
+  { id: 'universe', label: 'Universe' },
 ];
 
 // Plain buttons that scroll to adjacent sections. Native scrolling stays untouched.
