@@ -5,6 +5,7 @@ const SECTIONS = [
   { id: 'trailer', label: 'Trailer' },
   { id: 'arsenal', label: 'Specimens' },
   { id: 'jigworm-tank', label: 'Tank Test' },
+  { id: 'stands-alone', label: 'Stands Alone' },
   { id: 'eye-up', label: 'Eye-Up Design' },
   { id: 'jigworm-comparison', label: 'Comparison' },
   { id: 'deepcast', label: 'Deepcast' },
